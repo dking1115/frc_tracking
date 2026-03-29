@@ -149,8 +149,10 @@ class DualPicker:
 
         # The artwork has red on the left and blue on the right, opposite the
         # increasing FRC x axis, so x is mirrored across the measured bounds.
+        # Y is also flipped: top of image = far side of field (high y),
+        # bottom of image = audience/near side (low y).
         wx = (FIELD_IMG_RIGHT - fx) / usable_w * FIELD_LENGTH
-        wy = (fy - FIELD_IMG_TOP) / usable_h * FIELD_WIDTH
+        wy = (FIELD_IMG_BOTTOM - fy) / usable_h * FIELD_WIDTH
         return (wx, wy, self.current_z)
 
     def _world_to_field_px(self, wx, wy):
@@ -161,7 +163,7 @@ class DualPicker:
         wy = np.clip(wy, 0.0, FIELD_WIDTH)
 
         fx = int(round(FIELD_IMG_RIGHT - (wx / FIELD_LENGTH) * usable_w))
-        fy = int(round(FIELD_IMG_TOP + (wy / FIELD_WIDTH) * usable_h))
+        fy = int(round(FIELD_IMG_BOTTOM - (wy / FIELD_WIDTH) * usable_h))
         return (fx, fy)
 
     def _cam_pixel_from_zoomed(self, zx, zy):

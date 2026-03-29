@@ -1,2 +1,4 @@
 output/
 tracking_output/
+__pycache__/
+video.mp4
